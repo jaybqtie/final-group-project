@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facebook Graph API Viewer</title>
+  <link rel="icon" href="https://www.facebook.com/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header card animate-fadein">
+    <h1>Facebook Graph API Profile Viewer</h1>
+    <p>OAuth 2.0 Token-Based Authentication</p>
+  </header>
+
+  <main class="container card animate-fadein">
+
+    <section class="controls">
+
+      <label for="tokenInput">Access Token:</label>
+      <input id="tokenInput" type="text" placeholder="Paste your Facebook Access Token here..." autocomplete="off" />
+      
+      <div class="buttons">
+        <button id="btnProfile" class="primary">Get Full Profile</button>
+        <button id="btnPicture">Get Profile Picture</button>
+        <button id="btnClear" class="secondary">Clear</button>
+        <button id="themeToggle" type="button" class="theme-toggle">
+          🌙  Dark mode
+        </button>
+      </div>
+    </section>
+
+    <hr class="divider" />
+    <section class="status">
+      <div id="loading" class="hidden">Loading...</div>
+      <div id="errorBox" class="hidden"></div>
+    </section>
+
+    <section id="results" class="results animate-fadein">
+      <!-- Dynamic content goes here -->
+    </section>
+
+    <section class="api-info">
+      <h3>How it works</h3>
+      <ul>
+        <li>Paste your Facebook Access Token above.</li>
+        <li>Click <b>Get Full Profile</b> to fetch your public profile data.</li>
+        <li>Click <b>Get Profile Picture</b> to fetch your profile image.</li>
+        <li>Use the <b>Dark mode</b> toggle for a different look.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer card animate-fadein">
+    Powered by the
+    <a href="https://developers.facebook.com/docs/graph-api/" target="_blank" rel="noopener">
+      Facebook Graph API
+    </a>.
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

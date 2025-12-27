@@ -1,0 +1,166 @@
+/* =====================================================
+   MODERN UI + DARK MODE (UI ONLY)
+   ===================================================== */
+:root{
+  --bg: #f6f7fb;
+  --surface: rgba(255,255,255,.80);
+  --text: #0b1220;
+  --muted: rgba(11,18,32,.65);
+  --border: rgba(15,23,42,.12);
+  --shadow: 0 12px 30px rgba(2,6,23,.10);
+  --shadow-sm: 0 8px 18px rgba(2,6,23,.08);
+  --primary: #2563eb;
+  --ring: rgba(37,99,235,.35);
+  --radius: 16px;
+  --radius-sm: 12px;
+  color-scheme: light dark;
+}
+
+html[data-theme="dark"]{
+  --bg: #0b1020;
+  --surface: rgba(17,24,39,.72);
+  --text: #e5e7eb;
+  --muted: rgba(229,231,235,.70);
+  --border: rgba(255,255,255,.10);
+  --shadow: 0 18px 45px rgba(0,0,0,.45);
+  --shadow-sm: 0 12px 26px rgba(0,0,0,.35);
+  --primary: #60a5fa;
+  --ring: rgba(96,165,250,.35);
+}
+
+/* Page background */
+body{
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(900px 650px at 12% -12%, rgba(37,99,235,.18), transparent 60%),
+    radial-gradient(900px 650px at 95% 0%, rgba(245,158,11,.16), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+/* Header glass effect */
+header{
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  padding: 32px 0 18px 0;
+  text-align: center;
+}
+
+/* Inputs */
+input{
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.65);
+  color: var(--text);
+  outline: none;
+  transition: box-shadow .2s, border-color .2s;
+  font-size: 1rem;
+  padding: 12px 14px;
+  margin: 8px 0 18px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+html[data-theme="dark"] input{
+  background: rgba(17,24,39,.55);
+}
+
+input:focus{
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  box-shadow: 0 0 0 5px var(--ring);
+}
+
+/* Container */
+.container {
+  max-width: 480px;
+  margin: 32px auto 0 auto;
+  padding: 32px 24px 24px 24px;
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
+/* Cards */
+.card{
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  margin-bottom: 24px;
+  padding: 24px 20px;
+}
+
+/* Buttons */
+button{
+  border-radius: 14px;
+  transition: transform .15s ease, opacity .2s ease, box-shadow .2s ease;
+}
+button:hover{ transform: translateY(-1px); }
+button:active{ transform: translateY(0); opacity: .92; }
+
+/* Theme toggle (matches UI but doesn't override your main buttons) */
+.theme-toggle{
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 1rem;
+  margin-left: auto;
+}
+.theme-toggle:hover{
+  background: rgba(255,255,255,.15);
+}
+
+/* Footer credit */
+.footer{
+  text-align: center;
+  padding: 20px 10px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+}
+.footer a{
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.footer a:hover{
+  text-decoration: underline;
+}
+
+/* Animations */
+.animate-fadein {
+  animation: fadein 0.7s cubic-bezier(.4,0,.2,1);
+}
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* API Info Section */
+.api-info {
+  margin-top: 32px;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+}
+.api-info h3 {
+  margin-bottom: 8px;
+  font-size: 1.1em;
+  color: var(--primary);
+}
+.api-info ul {
+  margin: 0 0 0 18px;
+  padding: 0;
+}
+.api-info li {
+  margin-bottom: 6px;
+}

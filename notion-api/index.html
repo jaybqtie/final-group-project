@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notion To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="container">
+    <h1>📌 Notion To-Do List</h1>
+    <p>Manage your tasks using Notion API</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ADD TASK FORM -->
+    <section class="card">
+      <h2>Add New Task</h2>
+
+      <form id="taskForm">
+        <div class="grid">
+          <input type="text" id="taskInput" placeholder="Enter task name..." />
+          
+          <select id="statusSelect">
+            <option value="Not started">Not started</option>
+            <option value="In progress">In progress</option>
+            <option value="Done">Done</option>
+          </select>
+
+          <input type="date" id="dueDateInput" />
+
+          <button type="submit" id="addBtn">Add Task</button>
+        </div>
+      </form>
+
+      <p class="hint">✅ Task name is required.</p>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="card">
+      <h2>Search Task</h2>
+      <input type="text" id="searchInput" placeholder="Search task name..." />
+    </section>
+
+    <!-- LOADING + ERROR -->
+    <section id="messageBox" class="message hidden"></section>
+    <section id="loadingBox" class="loading hidden">Loading...</section>
+
+    <!-- RESULTS -->
+    <section class="card">
+      <h2>Task List</h2>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Powered by <strong>Notion API</strong> | Project by Group</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
